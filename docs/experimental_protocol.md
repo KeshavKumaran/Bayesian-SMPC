@@ -1,0 +1,26 @@
+﻿# Frozen experimental protocol
+
+Run the main cohort once, using experiment.py main and aggregate.py as shown in the README. Keep an idle machine, a single serial process, the same Python/solver versions and OPENBLAS_NUM_THREADS=1. Record the machine/OS when publishing timing. Source digests in configs/freeze.json cover configuration, plant, references, predictors, solvers, metric and runner code. A changed dependency version or covered file prevents execution of a held-out batch. Use a fresh output directory per cohort. Archive the whole directory including its plan, index and errors.
+
+**Design.** Three controllers × two scenarios × 20 paired seeds = 120 main episodes. Each runs for 200 controls at dt=0.1 s; all use OSQP. Straight seeds 8100–8119 and curved seeds 8200–8219 are disjoint from development seeds 17, 29, 43 and verification seeds. Within each scenario all controllers receive the same exogenous draws. Execution order rotates with the seed. The controller sees the measured state and current evidence. Seed pairing does not equate closed-loop states. All episodes continue through the fixed horizon, including after goal entry or solver fallback.
+
+**Task.** Complete the full record and enter a 0.15 m disk around the fixed final reference position after at least 95% of the reference polyline length in signed along-route progress. Straight progress is forward displacement; curved progress is 5 m times the unwrapped change in polar angle about the circle centre. Completion time is earliest qualifying sample time. Starting still, stopping far short or truncating the episode fails this rule. Completion and sampled safety are separate outcomes.
+
+| Episode metric | Definition |
+|---|---|
+| Position RMSE and maximum tracking error | RMS and maximum Euclidean position error over recorded state samples in metres, including initial state. |
+| Heading RMSE | RMS of heading error wrapped to [-π,π], radians. |
+| Boundary frequency and magnitude | Fraction of recorded state samples with signed footprint clearance <0, maximum penetration max(0,-clearance) in metres, and minimum signed clearance in metres. Contact at zero has zero penetration. Mean of episode any_boundary gives the fraction of observed episodes with a penetration. |
+| Physical limits | Sample fractions with v outside [0,1] m/s and absolute yaw rate >2 rad/s. |
+| Completion | Binary indicator and first qualifying time in seconds. Failed/truncated episodes count as 0. Completion times exist only for completed episodes. |
+| Infeasibility and fallback | Fractions of controls with solver status infeasible or infeasible_inaccurate, and with the bounded braking flag respectively. Other solver failures count toward fallback. |
+| Effort | Per channel dt Σ u². Units m²/s³ and rad²/s³. |
+| Smoothness | Per channel Σ (u_k-u_previous)²/dt with previous input initialized to zero. Units m²/s⁵ and rad²/s⁵. |
+| Optimisation time | Episode median and 95th percentile of wall time in milliseconds inside the CVXPY solve call, including compilation and interface overhead. |
+| Full controller time | Same percentiles from start of forecast update through return of the checked control or fallback. Includes parameter updates and linearisation. Excludes plant, logging, reference generation and one-off controller construction. First solve is retained. |
+
+**Missing data and uncertainty.** Every planned episode appears in the batch plan. Exceptions produce tracebacks. Aggregation counts missing or failed records as incomplete and reports undefined trajectory/timing metrics as missing. A usable truncated archive contributes available-sample metrics with observed_steps recorded, and zero completion. A process-level exception generally leaves no partial state archive. Report failed/unrecorded counts and numerator/available/planned denominators alongside results. For unobserved safety outcomes, the possible all-planned violation fraction ranges from observed-positive/planned to (observed-positive+unobserved)/planned. A clean safety result requires complete observation.
+
+Report means across episodes within each scenario/controller and the number available per metric. Timing summaries are means of per-episode percentiles. Pair controllers by scenario, seed and sensor level. Report mean within-pair differences (A minus B) with 95% percentile intervals from 5,000 paired-seed bootstrap draws, random seed 714. For binary endpoints this difference is a risk difference. Disclose the available pair count, especially for completion-conditioned time. Intervals are descriptive, with limited resolution at 20 seeds or for rare events. No pooling across scenarios or primary significance tests.
+
+**Sensor study.** Run a separate sensitivity batch on the same held-out seeds. Generate and filter with the same table C(q)=0.5+q(C_original−0.5), q=0 and 0.5. Use the main q=1 results as baseline. Other parameters, terrain draws and disturbance innovations stay fixed. This adds 240 later episodes. Aggregate with --baseline to estimate within-seed differences against q=1 for each controller. Report actual observed failures and informative/flat-sensor results without selecting parameters from held-out outcomes.

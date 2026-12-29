@@ -1,0 +1,85 @@
+{
+  "steps": 200,
+  "horizon": 20,
+  "dt": 0.1,
+  "epsilon": 0.05,
+  "backend": "osqp",
+  "controllers": [
+    "deterministic",
+    "fixed",
+    "bayesian"
+  ],
+  "scenarios": [
+    "straight",
+    "curved"
+  ],
+  "development_seeds": [
+    17,
+    29,
+    43
+  ],
+  "evaluation_seeds": {
+    "straight": [
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117,
+      8118,
+      8119
+    ],
+    "curved": [
+      8200,
+      8201,
+      8202,
+      8203,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219
+    ]
+  },
+  "sensitivity_quality": [
+    0.0,
+    0.5
+  ],
+  "goal_radius_m": 0.15,
+  "minimum_progress_fraction": 0.95,
+  "bootstrap_seed": 714,
+  "bootstrap_draws": 5000,
+  "python": "3.13.2",
+  "packages": {
+    "numpy": "2.2.4",
+    "scipy": "1.16.1",
+    "cvxpy": "1.10.0",
+    "osqp": "1.1.3",
+    "pgmpy": "1.1.2",
+    "matplotlib": "3.10.1",
+    "pillow": "11.1.0"
+  }
+}

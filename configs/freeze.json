@@ -1,0 +1,14 @@
+{
+  "src/dynamics.py": "38222f0e3e985a6b6ed26287a566e053b750104555ccb884cad497ddc39c9fa5",
+  "src/environment.py": "b27b1946b85383d4425286d7c3599678c403ac6c0108593c14a85492da36baf9",
+  "src/references.py": "df9e360998d71bb736a5cf8fa53d1701037fc67d5767a7b6cac571783db0deb3",
+  "src/bayesian.py": "dedec40ee0371b061d5c1763357d0bd3941d1169e037e7db721853ce61cdb028",
+  "src/mpc.py": "d81c2fe6053167d5c9e831fb2dc21592708ed9cbc4bec071f8ce5c268ccb5e43",
+  "src/condensed.py": "e84592f0363879c82a0ff694024c0776a0746c271f51a9b9eac146cfc294e164",
+  "src/simulation.py": "4a5a8480c7703470255d6f6d11dee7ad53a3fd6ff887bed4b9aae035ba89ac8b",
+  "experiment.py": "06df005600bec2fea281c964427b457255f53dbffde49c9a0c3f86eff4971c42",
+  "aggregate.py": "221a08debbb360cc931c0317ae1ff0a718fa7e1eec15e258aa3a89503814cf89",
+  "configs/evaluation.json": "7ab9792436bc2e73a69b7838d1c972108cf4cffeb472670f10671d8b4ed96b7d",
+  "configs/requirements-frozen.txt": "27606a90a89925bb34a3531e30d72c08c327b455e8e6a02f69bb4dcda39a55cc",
+  "docs/experimental_protocol.md": "85b5a31f28a68e4b2ecad2a4923e698e44f3f387ca7becbf3e9d2b4efbdc2e7f"
+}

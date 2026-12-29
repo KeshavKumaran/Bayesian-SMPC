@@ -1,0 +1,7 @@
+numpy
+scipy
+cvxpy
+osqp
+pgmpy
+matplotlib
+pillow

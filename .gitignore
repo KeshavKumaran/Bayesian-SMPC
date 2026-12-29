@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+results/*
+!results/.gitkeep
+
+!results/chatgpt_handoff.md
+!results/main/
+!results/sensitivity/
+results/main/*
+results/sensitivity/*
+!results/main/*.csv
+!results/sensitivity/*.csv
